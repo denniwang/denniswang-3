@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Dennis Wang</title>
+    <meta name="description" content="how passkeys work" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <header>
+        <h1><a href="./index.html">Dennis Wang</a></h1>
+        <span>
+            <a target="_blank" href="https://github.com/denniwang">GitHub</a> |
+            <a target="_blank" href="https://www.linkedin.com/in/denniswang812">Linkedin</a>
+            |
+            <a target="_blank" href="https://devpost.com/hellolol2016">Devpost</a> |
+            <a target="_blank" href="https://www.goodreads.com/user/show/147916488-dennis-wang">Goodreads</a>
+        </span>
+
+    </header>
+
+    <h2>How do Passkeys work?</h2>
+
+    <p>
+        In a recent season of gratitude, I was responsible for rotating my family's passwords.
+        As a part of this process, I realized how amazing the Apple Passwords app is, and how convenient passkeys were.
+        It's one of the rare occassions where it seems like the
+        tradeoff is minimal compared to the convenience and security benefit.
+        If you were ever curious about how they worked, feel free to check out this <a
+            href="https://how-passkeys-work.vercel.app" target="_blank">demo I made</a>.
+
+        <br />
+        <br />
+        It's a naive implementation mostly demoing how the private key, public key, and challenge string are passed
+        around.
+        A quick flow for those interested:
+        <br />
+        <br />
+        Register
+        <br />
+    <ul>
+        <li>Click register w username</li>
+        <li>Server PK library generates config for registration</li>
+        <li>Client PK library calls device passkey generation</li>
+        <li>Send generated public key to server to save</li>
+        <li>Public key + metadata assosicated with username</li>
+    </ul>
+
+    Login
+    <br />
+    <ul>
+        <li>Click login w username</li>
+        <li>Server PK library check username, generates config for login</li>
+        <li>Client PK library verify user (biometrics) and solves challenge</li>
+        <li>Send solved challenge to server to save</li>
+        <li>Server gives session token!</li>
+    </ul>
+
+
+    <br />
+    For the attentive reader, you might have some questions.
+    <br />
+    <br />
+    <strong>
+    What if attacker snipes the session token?
+</strong>
+    Assuming TLS is up, the attacker will not be able to intercept messages from client to server.
+    <br />
+    <strong>
+    Can I make a passkey for someone else?
+</strong>
+    In my demo, yes. There is no checking for if you are allowed to generate a passkey for username. In a real application, you
+    should verify user identity with email verification or existing password before allowing them to register a passkey.
+    In a real application, you should verify user identity with email verification or existing password before allowing
+    them to register a passkey.
+
+    <br />
+    <br />
+
+
+    Again this is a very naive implementation and a learning exercise for me, feedback will be met with great discussion and gratitude!
+    </p>
+
+</body>
+
+</html>
